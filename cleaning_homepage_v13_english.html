@@ -1,0 +1,274 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.nav { background: #1565c0; position: sticky; top: 0; z-index: 100; }
+.nav-top { display: flex; align-items: center; justify-content: center; padding: 1rem 2rem; border-bottom: 0.5px solid rgba(255,255,255,0.15); }
+.nav-logo { color: white; display: flex; align-items: center; gap: 12px; }
+.icon-circle { width: 42px; height: 42px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.nav-logo-text { display: flex; flex-direction: column; align-items: center; }
+.nav-logo-ja { font-size: 22px; font-weight: 500; line-height: 1.2; }
+.nav-logo-en { font-size: 11px; color: rgba(255,255,255,0.6); letter-spacing: 0.08em; margin-top: 3px; }
+.nav-links { display: flex; justify-content: center; gap: 0; padding: 0 2rem; }
+.nav-links a { color: rgba(255,255,255,0.82); text-decoration: none; font-size: 13px; padding: 0.6rem 1.2rem; border-right: 0.5px solid rgba(255,255,255,0.12); }
+.nav-links a:last-child { border-right: none; }
+.nav-links a:hover { color: white; background: rgba(255,255,255,0.08); }
+.hero { background: #1976d2; color: white; padding: 4rem 2rem; text-align: center; }
+.hero-content { max-width: 620px; margin: 0 auto; }
+.hero-avatar-wrap { width: 100px; height: 100px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.5); margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.2); font-size: 48px; }
+.hero h1 { font-size: 26px; font-weight: 500; margin-bottom: 0.75rem; line-height: 1.6; }
+.hero p { font-size: 15px; color: rgba(255,255,255,0.88); margin-bottom: 1.75rem; line-height: 1.8; }
+.tag { background: rgba(255,255,255,0.18); color: white; font-size: 11px; padding: 4px 14px; border-radius: 10px; display: inline-block; margin-bottom: 0.5rem; letter-spacing: 0.05em; }
+.tag-weekend { background: #ff8f00; color: white; font-size: 12px; font-weight: 500; padding: 5px 16px; border-radius: 10px; display: inline-block; margin-bottom: 1rem; letter-spacing: 0.05em; }
+.btn-primary { background: white; color: #1565c0; padding: 12px 28px; border-radius: 24px; border: none; font-size: 15px; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn-secondary { background: transparent; color: white; padding: 12px 28px; border-radius: 24px; border: 2px solid rgba(255,255,255,0.55); font-size: 15px; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-block; margin-left: 12px; }
+.weekend-band { background: #fff8e1; border-top: 2px solid #ffca28; border-bottom: 2px solid #ffca28; padding: 1rem 2rem; text-align: center; }
+.weekend-band-inner { max-width: 700px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.weekend-text { font-size: 15px; font-weight: 500; color: #e65100; }
+.weekend-sub { font-size: 13px; color: #bf360c; margin-top: 2px; }
+.owner-band { background: #e3f2fd; border-top: 0.5px solid #bbdefb; border-bottom: 0.5px solid #bbdefb; padding: 1.25rem 2rem; }
+.owner-inner { max-width: 800px; margin: 0 auto; display: flex; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
+.owner-left { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+.owner-avatar { width: 56px; height: 56px; border-radius: 50%; border: 2px solid #90caf9; background: #bbdefb; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+.owner-name { font-size: 16px; font-weight: 500; color: #0d47a1; }
+.owner-role { font-size: 13px; color: #1565c0; margin-top: 3px; }
+.owner-quote { font-size: 12px; color: #5c85c7; margin-top: 4px; font-style: italic; }
+.owner-right { flex: 1; min-width: 260px; }
+.qual-title { font-size: 12px; color: #1565c0; font-weight: 500; margin-bottom: 8px; }
+.qual-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.qual-badge { background: #1976d2; color: white; font-size: 11px; padding: 4px 10px; border-radius: 6px; white-space: nowrap; }
+.section { padding: 3rem 2rem; max-width: 900px; margin: 0 auto; }
+.section-title { font-size: 22px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.5rem; text-align: center; }
+.section-sub { font-size: 15px; color: var(--color-text-secondary); text-align: center; margin-bottom: 2rem; }
+.divider { width: 40px; height: 3px; background: #1976d2; border-radius: 2px; margin: 0 auto 1.5rem; }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+.service-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.75rem 1.5rem; text-align: center; }
+.service-header { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 12px; }
+.service-num { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #1976d2; color: white; font-size: 15px; font-weight: 500; flex-shrink: 0; }
+.service-tag { display: inline-block; background: #e3f2fd; color: #1565c0; font-size: 11px; padding: 3px 10px; border-radius: 8px; }
+.service-name { font-size: 17px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 10px; }
+.service-desc { font-size: 13px; color: var(--color-text-secondary); line-height: 1.7; }
+.price-section { background: var(--color-background-secondary); padding: 3rem 2rem; }
+.price-inner { max-width: 860px; margin: 0 auto; }
+.price-weekend-label { display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; }
+.price-weekend-badge { background: #ff8f00; color: white; font-size: 12px; font-weight: 500; padding: 4px 14px; border-radius: 10px; }
+.price-main { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 1.5rem; }
+.price-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.5rem; text-align: center; }
+.price-card.highlight { border: 2px solid #1976d2; }
+.price-label { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 6px; }
+.price-hours { font-size: 20px; font-weight: 500; color: #1565c0; margin-bottom: 4px; }
+.price-amount { font-size: 26px; font-weight: 500; color: var(--color-text-primary); }
+.price-unit { font-size: 12px; color: var(--color-text-secondary); }
+.price-note-box { background: #e3f2fd; border-radius: var(--border-radius-lg); padding: 1.25rem 1.5rem; display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: center; }
+.price-note-item { text-align: center; }
+.price-note-label { font-size: 12px; color: #1565c0; margin-bottom: 4px; }
+.price-note-value { font-size: 18px; font-weight: 500; color: #0d47a1; }
+.price-note-sub { font-size: 11px; color: #5c85c7; margin-top: 2px; }
+.price-sep { width: 1px; height: 40px; background: #bbdefb; }
+.qual-section { background: #1976d2; color: white; padding: 3rem 2rem; }
+.qual-section-inner { max-width: 860px; margin: 0 auto; }
+.qual-section-title { font-size: 20px; font-weight: 500; text-align: center; margin-bottom: 0.4rem; }
+.qual-section-sub { font-size: 14px; color: rgba(255,255,255,0.75); text-align: center; margin-bottom: 2rem; }
+.qual-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.qual-card { background: rgba(255,255,255,0.12); border: 0.5px solid rgba(255,255,255,0.25); border-radius: var(--border-radius-lg); padding: 1.1rem 1.25rem; display: flex; align-items: flex-start; gap: 12px; }
+.qual-icon { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+.qual-card-name { font-size: 14px; font-weight: 500; color: white; line-height: 1.5; }
+.qual-card-note { font-size: 11px; color: rgba(255,255,255,0.65); margin-top: 3px; }
+.features { background: var(--color-background-primary); }
+.features-inner { max-width: 900px; margin: 0 auto; padding: 3rem 2rem; }
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+.feature-item { display: flex; align-items: flex-start; gap: 12px; }
+.feature-dot { width: 8px; height: 8px; border-radius: 50%; background: #1976d2; margin-top: 6px; flex-shrink: 0; }
+.feature-text h4 { font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+.feature-text p { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+.contact-section { background: #1565c0; color: white; padding: 3rem 2rem; text-align: center; }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px; max-width: 700px; margin: 2rem auto 0; }
+.contact-item { text-align: center; }
+.contact-label { font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 6px; }
+.contact-value { font-size: 15px; font-weight: 500; }
+.contact-value.soon { font-size: 13px; background: rgba(255,255,255,0.15); border: 1px dashed rgba(255,255,255,0.4); border-radius: 6px; padding: 4px 12px; display: inline-block; color: rgba(255,255,255,0.75); letter-spacing: 0.04em; }
+.btn-white { background: white; color: #1565c0; padding: 12px 32px; border-radius: 24px; border: none; font-size: 15px; font-weight: 500; cursor: pointer; margin-top: 1.75rem; display: inline-block; }
+.footer { background: #0d47a1; color: rgba(255,255,255,0.45); text-align: center; padding: 1.5rem; font-size: 13px; }
+</style>
+
+<nav class="nav">
+  <div class="nav-top">
+    <div class="nav-logo">
+      <div class="icon-circle">👷</div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-ja">鋼鉄マサルファシリティーズ</span>
+        <span class="nav-logo-en">Kotetu Masaru Facility Services</span>
+      </div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#">サービス</a>
+    <a href="#">料金</a>
+    <a href="#">資格・強み</a>
+    <a href="#">お問い合わせ</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-avatar-wrap">👷</div>
+    <div class="tag">ビル清掃専門 ／ 東京都内全域対応</div><br>
+    <div class="tag-weekend">土曜・日曜・祝日 限定サービス</div>
+    <h1>社長自ら現場へ。<br>だから品質に妥協しません。</h1>
+    <p>土日祝日のみ対応のビル清掃専門サービス。<br>6つの国家・公的資格を持つプロが責任をもって担います。</p>
+    <a class="btn-primary" href="#">無料相談はこちら</a>
+    <a class="btn-secondary" href="#">料金を見る</a>
+  </div>
+</div>
+
+<div class="weekend-band">
+  <div class="weekend-band-inner">
+    <span style="font-size:22px;">📅</span>
+    <div>
+      <div class="weekend-text">土曜日・日曜日・祝日 限定での対応となります</div>
+      <div class="weekend-sub">平日のご依頼はお受けしておりません。あらかじめご了承ください。</div>
+    </div>
+  </div>
+</div>
+
+<div class="owner-band">
+  <div class="owner-inner">
+    <div class="owner-left">
+      <div class="owner-avatar">👷</div>
+      <div>
+        <div class="owner-name">鋼鉄 マサル（代表）</div>
+        <div class="owner-role">社長兼作業員 ― 全業務を直接担当</div>
+        <div class="owner-quote">「現場を知る社長だからこそ、本当のサポートができます」</div>
+      </div>
+    </div>
+    <div class="owner-right">
+      <div class="qual-title">保有資格</div>
+      <div class="qual-grid">
+        <span class="qual-badge">ビルクリーニング技能士</span>
+        <span class="qual-badge">建築物環境衛生管理技術者</span>
+        <span class="qual-badge">清掃作業監督者</span>
+        <span class="qual-badge">建築物清掃管理評価資格者</span>
+        <span class="qual-badge">病院清掃受託責任者</span>
+        <span class="qual-badge">清掃作業従事者研修指導者</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">業務内容</p>
+  <div class="divider"></div>
+  <p class="section-sub">土日祝日のビル清掃現場をしっかりサポートします</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-header"><div class="service-num">①</div><span class="service-tag">緊急・スポット</span></div>
+      <div class="service-name">欠員対応</div>
+      <div class="service-desc">土日祝日に急な欠員が出た現場へ即日派遣。社長自らが赴くので対応力と品質は折り紙付きです。</div>
+    </div>
+    <div class="service-card">
+      <div class="service-header"><div class="service-num">②</div><span class="service-tag">繁忙期・増員</span></div>
+      <div class="service-name">応援対応</div>
+      <div class="service-desc">土日祝日の大規模清掃や人手不足に対応。経験豊富な代表が現場をしっかり支援します。</div>
+    </div>
+    <div class="service-card">
+      <div class="service-header"><div class="service-num">③</div><span class="service-tag">品質管理</span></div>
+      <div class="service-name">品質検査</div>
+      <div class="service-desc">第三者の目で清掃品質を客観的にチェック。チェックリストと報告書で可視化・記録します。</div>
+    </div>
+    <div class="service-card">
+      <div class="service-header"><div class="service-num">④</div><span class="service-tag">コンサルティング</span></div>
+      <div class="service-name">改善提案</div>
+      <div class="service-desc">現場の課題を分析し、業務効率・清掃品質向上に向けた具体的な改善策をご提案します。</div>
+    </div>
+  </div>
+</div>
+
+<div class="price-section">
+  <div class="price-inner">
+    <p class="section-title">料金案内</p>
+    <div class="divider"></div>
+    <div class="price-weekend-label"><span class="price-weekend-badge">土曜・日曜・祝日 限定</span></div>
+    <p class="section-sub">シンプルな時間給制。最低4時間からお申し込みいただけます。</p>
+    <div class="price-main">
+      <div class="price-card">
+        <div class="price-label">最低作業時間</div>
+        <div class="price-hours">4時間</div>
+        <div class="price-amount">¥8,800</div>
+        <div class="price-unit">＋交通費（税込）</div>
+      </div>
+      <div class="price-card">
+        <div class="price-label">6時間の場合</div>
+        <div class="price-hours">6時間</div>
+        <div class="price-amount">¥13,200</div>
+        <div class="price-unit">＋交通費（税込）</div>
+      </div>
+      <div class="price-card highlight">
+        <div class="price-label">最大作業時間</div>
+        <div class="price-hours">8時間</div>
+        <div class="price-amount">¥17,600</div>
+        <div class="price-unit">＋交通費（税込）</div>
+      </div>
+    </div>
+    <div class="price-note-box">
+      <div class="price-note-item">
+        <div class="price-note-label">時間給</div>
+        <div class="price-note-value">¥2,200 / 時間</div>
+        <div class="price-note-sub">1時間単位で柔軟に対応</div>
+      </div>
+      <div class="price-sep"></div>
+      <div class="price-note-item">
+        <div class="price-note-label">交通費</div>
+        <div class="price-note-value">一律 ¥1,000</div>
+        <div class="price-note-sub">都内全域どこでも定額</div>
+      </div>
+      <div class="price-sep"></div>
+      <div class="price-note-item">
+        <div class="price-note-label">対応日</div>
+        <div class="price-note-value">土・日・祝のみ</div>
+        <div class="price-note-sub">平日対応は不可</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="qual-section">
+  <div class="qual-section-inner">
+    <p class="qual-section-title">代表の保有資格</p>
+    <p class="qual-section-sub">6つの国家・公的資格を持つビル清掃のスペシャリストが直接対応します</p>
+    <div class="qual-cards">
+      <div class="qual-card"><div class="qual-icon">🏅</div><div><div class="qual-card-name">ビルクリーニング技能士</div><div class="qual-card-note">国家技能検定／清掃技術の国家資格</div></div></div>
+      <div class="qual-card"><div class="qual-icon">🏛️</div><div><div class="qual-card-name">建築物環境衛生管理技術者</div><div class="qual-card-note">通称ビル管理士／国家資格</div></div></div>
+      <div class="qual-card"><div class="qual-icon">📋</div><div><div class="qual-card-name">清掃作業監督者</div><div class="qual-card-note">厚生労働省登録講習修了資格</div></div></div>
+      <div class="qual-card"><div class="qual-icon">🔍</div><div><div class="qual-card-name">建築物清掃管理評価資格者</div><div class="qual-card-note">ISSA/INTERCLEAN公認資格</div></div></div>
+      <div class="qual-card"><div class="qual-icon">🏥</div><div><div class="qual-card-name">病院清掃受託責任者</div><div class="qual-card-note">医療施設専門の清掃管理資格</div></div></div>
+      <div class="qual-card"><div class="qual-icon">👨‍🏫</div><div><div class="qual-card-name">清掃作業従事者研修指導者</div><div class="qual-card-note">清掃スタッフへの研修が行える資格</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="features">
+  <div class="features-inner">
+    <p class="section-title">選ばれる理由</p>
+    <div class="divider"></div>
+    <p class="section-sub">土日祝日専門だからこそできる、確かなサポート</p>
+    <div class="features-grid">
+      <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><h4>社長が直接対応</h4><p>担当者任せにしません。代表自身が現場に入るため、クオリティのブレがありません。</p></div></div>
+      <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><h4>土日祝日に即日対応</h4><p>他社が動けない休日の急な欠員にも迅速に対応。頼れる存在です。</p></div></div>
+      <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><h4>東京都内全域に対応</h4><p>23区はもちろん、多摩地区も含む東京都内全域をカバーします。</p></div></div>
+      <div class="feature-item"><div class="feature-dot"></div><div class="feature-text"><h4>わかりやすい定額料金</h4><p>時間給2,200円＋交通費1,000円のみ。隠れた費用は一切ありません。</p></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="contact-section">
+  <p style="font-size:22px;font-weight:500;margin-bottom:0.5rem;">お気軽にご連絡ください</p>
+  <p style="font-size:15px;color:rgba(255,255,255,0.78);">代表・鋼鉄マサルが直接ご相談をお受けします</p>
+  <div class="contact-grid">
+    <div class="contact-item"><div class="contact-label">電話番号</div><div class="contact-value soon">近日公開</div></div>
+    <div class="contact-item"><div class="contact-label">受付時間</div><div class="contact-value">8:00 〜 20:00</div></div>
+    <div class="contact-item"><div class="contact-label">メール</div><div class="contact-value soon">近日公開</div></div>
+    <div class="contact-item"><div class="contact-label">対応エリア</div><div class="contact-value">東京都内全域</div></div>
+  </div>
+  <button class="btn-white" onclick="sendPrompt('お問い合わせについて詳しく教えてください')">無料相談を申し込む ↗</button>
+</div>
+
+<div class="footer">© 2026 鋼鉄マサルファシリティーズ All rights reserved.</div>
